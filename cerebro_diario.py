@@ -1,7 +1,7 @@
 import json, datetime, urllib.request
 
 MONEDAS = ["BTC", "ETH", "SOL", "XRP", "LINK", "UNI"]
-H, PRUDENCIA, UMBRAL = 90, 10, 5
+H, PRUDENCIA, UMBRAL = 90, 3, 3
 ARCHIVO = "cerebro.json"
 
 def pedir(url):
@@ -99,6 +99,9 @@ def main():
         # aprende de sus errores: si en vivo no le gana al azar, deja de opinar
         callado = vivo["n"] >= 90 and vivo["dif"] <= 0
         if callado:
+            ver, cls = "Sin ventaja clara", "w"
+        # opina y anota más seguido, pero solo muestra viento si su historia le gana al azar
+        if not (n >= 180 and ok > azar):
             ver, cls = "Sin ventaja clara", "w"
         o = data["monedas"].get(m, {})
         cambio = {"antes": o["ver"], "cambio": hoy.isoformat()} if o and o["ver"] != ver else {k: o[k] for k in ("antes", "cambio") if k in o}
