@@ -1,0 +1,22 @@
+name: Cerebro Compa
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cerebro
+jobs:
+  aprender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 cerebro_diario.py
+      - run: |
+          git config user.name "cerebro"
+          git config user.email "cerebro@users.noreply.github.com"
+          git add cerebro.json
+          git diff --cached --quiet || git commit -m "Aprendizaje del día"
+          git push
